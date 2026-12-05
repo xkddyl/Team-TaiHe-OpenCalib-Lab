@@ -11,7 +11,7 @@
 具有私有仓库读取权限的成员可下载标签对应的 ZIP，或使用 Git：
 
 ```bash
-git clone --branch v1.0.0-static-lab https://github.com/xkddyl/Team-TaiHe-OpenCalib-Lab.git
+git clone --branch main https://github.com/xkddyl/Team-TaiHe-OpenCalib-Lab.git
 cd Team-TaiHe-OpenCalib-Lab
 sha256sum -c SHA256SUMS
 python3 tools/import_boards.py /path/to/OpenCalib_Isaac.zip
@@ -20,6 +20,10 @@ python3 tools/import_boards.py /path/to/OpenCalib_Isaac.zip
 向维护者或资产权利人申请获准使用的 **2026-11-21 OpenCalib Isaac 导出包**。以前实测的 ZIP SHA-256 为 `9d40189eea79036299ea6c771a8d7cb5c56e45458d7f401e0466c541a51fc7af`。导入器只写入本场景引用的 12 个 USDC 和 12 张纹理，逐文件核对摘要，保留包内相对布局。已有同名目录时会停止。历史全景、俯视、观察图及两张运行回执图的哈希保存在 tools/historical-room-images.sha256。因转换资产再分发授权未明，它们不随仓库提供；队内有权取得原实验目录的成员可按清单复制并验证，也可在 6.0.1 环境中运行 `python previews/capture.py runs/views-new` 生成新图。缺板或贴图时先核对导入结果，移动工程时一起移动 OpenCalib_Isaac 子目录。
 
 启动已安装的 Isaac Sim **6.0.1**，用 **File → Open** 打开仓库根目录的 `Calibration_Room_Preview.usda`。从视口相机菜单选择 Panorama、Top 或 Observation。初始 Perspective 视图可能在墙外。使用支持 RTX 的图形环境，确保可用 GPU、驱动和 GUI 显示；历史轻量实验在 Ubuntu 24.04、Python 3.12、RTX 4060 Laptop 上完成。正式系统要求见 [NVIDIA 6.0.1 要求](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/installation/requirements.html)。
+
+## 固定相机与雷达教学场景
+
+在 Isaac Sim 6.0.1 中打开同目录的 `Calibration_Room_Teaching_Sensors.usda`。Stage 中的 `/World/Teaching` 包含固定相机、1440 × 1080 渲染产品及通用旋转雷达。雷达采用标称垂直视场的教学近似。此前已核对场景加载及节点，本次发布仅核对文件完整性；此场景的图像和点云采集仍待验证。标定板按上节导入。
 
 ## 文件与复现
 
