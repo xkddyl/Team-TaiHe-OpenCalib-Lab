@@ -1,0 +1,16 @@
+OpenCalib_Isaac/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+.env*
+*.pem
+*.key
+*.zip
+*.stp
+*.step
+*.pdf
+runs/

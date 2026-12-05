@@ -1,0 +1,15 @@
+Independent phase 2 verification | PASS | 2026-12-05
+5/5 distinct markers within the planned 2 px Euclidean tolerance.
+
+Scene: Bench.usda sublayers ../Calibration_Room_Preview.usda. capture.py opens Bench.usda and requests /World/Bench/Camera at 640 x 480; capture.log records a 480 x 640 RGB capture. Camera at world (0,0,3) looks down -Z. Focal length 16 and apertures 32 x 24 give fx=fy=320 px. For the 0.002-high cylinders the front face is 0.001 above each authored center. Their front centers agree with CSV camera coordinates (world X, negative world Y, 3 minus front world Z). All depths are positive. Each recomputed (320+320*x/z,240+320*y/z) exactly matches its CSV row.
+
+Raw-image measurement: signed integer RGB; R>170 and R-max(G,B)>60; eight-connected components of at least 12 pixels; unweighted pixel-center means (column+0.5,row+0.5). Minimum total Euclidean distance assignment across all five detections. No overlay or CSV position used for segmentation.
+
+ID  predicted u,v     observed u,v       radial error (px)
+A   224 192      224.008  191.942     0.059
+B   384 176      383.864  175.987     0.137
+C   240 320      240.168  319.612     0.423
+D   440 280      439.924  279.961     0.085
+E   320 240      319.891  240.005     0.109
+
+Threshold sensitivity: repeating with red-excess thresholds 45 and 75 also passes all five. The archived evaluator uses a different color mask; both methods identify C as the largest residual.

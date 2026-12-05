@@ -1,0 +1,99 @@
+#usda 1.0
+(
+    subLayers = [
+        @../Calibration_Room_Preview.usda@
+    ]
+)
+
+over "World"
+{
+    def "Bench"
+    {
+        def Cube "Table"
+        {
+            color3f[] primvars:displayColor = [(0.09, 0.12, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (3.8, 2.9, 0.1)
+            double3 xformOp:translate = (0, 0, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Camera "Camera"
+        {
+            float focalLength = 16
+            float horizontalAperture = 32
+            float verticalAperture = 24
+            double3 xformOp:translate = (0, 0, 3)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Material "Red"
+        {
+            token outputs:surface.connect = </World/Bench/Red/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.65, 0.001, 0.001)
+                color3f inputs:emissiveColor = (0.3, 0, 0)
+                token outputs:surface
+            }
+        }
+
+        def Cylinder "A" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.002
+            rel material:binding = </World/Bench/Red>
+            double radius = 0.045
+            double3 xformOp:translate = (-0.6, 0.3, 0.999)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "B" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.002
+            rel material:binding = </World/Bench/Red>
+            double radius = 0.045
+            double3 xformOp:translate = (0.4, 0.4, 0.999)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "C" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.002
+            rel material:binding = </World/Bench/Red>
+            double radius = 0.045
+            double3 xformOp:translate = (-0.375, -0.375, 1.499)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "D" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.002
+            rel material:binding = </World/Bench/Red>
+            double radius = 0.045
+            double3 xformOp:translate = (0.5625, -0.1875, 1.499)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "E" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.002
+            rel material:binding = </World/Bench/Red>
+            double radius = 0.045
+            double3 xformOp:translate = (0, -0, 1.249)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

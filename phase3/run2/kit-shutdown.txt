@@ -1,0 +1,6 @@
+2026-12-05T08:43:14Z [9,907ms] [Info] [omni.kit.app._impl] [py stdout]: PNG roundtrip verified
+2026-12-05T08:43:14Z [9,927ms] [Info] [omni.kit.app._impl] [py stdout]: Released annotator and render product
+2026-12-05T08:43:14Z [9,927ms] [Info] [simulation_app.simulation_app] SimulationApp.close: Closing application
+2026-12-05T08:43:14Z [9,928ms] [Info] [simulation_app.simulation_app] SimulationApp.close: Replicator shutdown finished
+2026-12-05T08:43:14Z [10,037ms] [Info] [simulation_app.simulation_app] SimulationApp.close: Stage closed
+2026-12-05T08:43:14Z [10,038ms] [Info] [simulation_app.simulation_app] SimulationApp.close: shutting down app

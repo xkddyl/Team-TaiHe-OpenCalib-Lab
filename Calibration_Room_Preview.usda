@@ -1,0 +1,298 @@
+#usda 1.0
+(
+    customLayerData = {
+        string camera = "/World/Cameras/Panorama"
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Room"
+    {
+        def Cube "Floor"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.2, 0.23)]
+            double size = 1
+            float3 xformOp:scale = (15, 11, 0.16)
+            double3 xformOp:translate = (0, -1, -0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Back"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (15, 0.1, 8)
+            double3 xformOp:translate = (0, 4.45, 4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Front"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (15, 0.1, 8)
+            double3 xformOp:translate = (0, -6.45, 4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Roof"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (15, 11, 0.16)
+            double3 xformOp:translate = (0, -1, 8.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Left"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (0.1, 11, 8)
+            double3 xformOp:translate = (-7.45, -1, 4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Right"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (0.1, 11, 8)
+            double3 xformOp:translate = (7.45, -1, 4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "Boards"
+    {
+        def Xform "intrinsic_50"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (-5.3, 3.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/intrinsic_50/intrinsic_50.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "factory_chess_pdf"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (-2.4, 3.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/factory_chess_pdf/factory_chess_pdf.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "factory_chess_hvp"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (1.4, 3.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/factory_chess_hvp/factory_chess_hvp.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "intrinsic_100"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (5.1, 3.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/intrinsic_100/intrinsic_100.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "distortion_harp"
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (-6.4, 2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/distortion_harp/distortion_harp.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "factory_vertical"
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (-6.4, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/factory_vertical/factory_vertical.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "factory_circle"
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (-6.4, -2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/factory_circle/factory_circle.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "factory_april"
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (-6.4, -4, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/factory_april/factory_april.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "factory_aruco"
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (6.4, 2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/factory_aruco/factory_aruco.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "factory_five_hole"
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (6.4, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/factory_five_hole/factory_five_hole.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "joint_four_hole"
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (6.4, -2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/joint_four_hole/joint_four_hole.usdc@
+            )
+            {
+            }
+        }
+
+        def Xform "surround_aruco"
+        {
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (6.4, -4, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def "Target" (
+                prepend references = @OpenCalib_Isaac/assets/surround_aruco/surround_aruco.usdc@
+            )
+            {
+            }
+        }
+    }
+
+    def Scope "Lights"
+    {
+        def RectLight "Panel1"
+        {
+            float inputs:height = 1
+            float inputs:intensity = 85000
+            float inputs:width = 2
+            double3 xformOp:translate = (-3, -3, 7.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "Panel2"
+        {
+            float inputs:height = 1
+            float inputs:intensity = 85000
+            float inputs:width = 2
+            double3 xformOp:translate = (3, -3, 7.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "Panel3"
+        {
+            float inputs:height = 1
+            float inputs:intensity = 85000
+            float inputs:width = 2
+            double3 xformOp:translate = (-3, 1, 7.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "Panel4"
+        {
+            float inputs:height = 1
+            float inputs:intensity = 85000
+            float inputs:width = 2
+            double3 xformOp:translate = (3, 1, 7.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "Cameras"
+    {
+        def Camera "Panorama"
+        {
+            float focalLength = 10
+            float horizontalAperture = 36
+            float verticalAperture = 24
+            matrix4d xformOp:transform = ( (1, 0, -0, 0), (0, 0.5350520811843447, 0.8448190755542284, 0), (0, -0.8448190755542284, 0.5350520811843447, 0), (0, -5.999999999999998, 4.799999999999999, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Top"
+        {
+            float focalLength = 11
+            float horizontalAperture = 36
+            float verticalAperture = 24
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, -1, 7.5, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Observation"
+        {
+            float focalLength = 32
+            float horizontalAperture = 36
+            float verticalAperture = 24
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (-5.3, 0, 1.25, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+
