@@ -64,6 +64,8 @@ def main():
                 seen.add(name)
                 if member.is_dir():
                     continue
+                if member.file_size > 256 * 1024 * 1024:
+                    ap.error("Excessively large archive member: " + name)
                 output = temp_root.joinpath(*parts)
                 output.parent.mkdir(parents=True, exist_ok=True)
                 with zf.open(member) as source, output.open("wb") as target:
@@ -71,7 +73,7 @@ def main():
                     shutil.copyfileobj(source, target)
                 records.append({"path": name, "bytes": member.file_size,
                                 "sha256": sha256(output)})
-        if ENTRY not in seen:
+        if ENTRY not in {record["path"] for record in records}:
             ap.error("Archive lacks expected root entry: " + ENTRY)
         if len(records) != 43:
             ap.error("Expected 43 files in portable ZIP, found " + str(len(records)))
