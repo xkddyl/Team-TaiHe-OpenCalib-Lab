@@ -57,7 +57,7 @@ def main():
                 parts = Path(name).parts
                 if (not parts or parts[0] != ARCHIVE_ROOT
                     or Path(name).is_absolute() or ".." in parts
-                    or "\\" in name or (member.external_attr >> 16) & stat.S_IFMT == stat.S_IFLNK):
+                    or "\\" in name or stat.S_IFMT(member.external_attr >> 16) == stat.S_IFLNK):
                     ap.error("Unsafe archive member: " + name)
                 if name in seen:
                     ap.error("Duplicate archive member: " + name)
