@@ -14,3 +14,6 @@ dist/
 *.step
 *.pdf
 runs/
+
+# Imported RM2027 portable robot model: rights and provenance must be checked
+/assets/rm2027_v01/
