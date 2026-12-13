@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [
+        @Calibration_Room_Preview.usda@
+    ]
+)
+
+# RM2027 V0.1 calibrated-lab staging scene.
+# Assets are imported locally from the pinned portable ZIP.
+# No project-source layers are modified by this file.
+over "World"
+{
+    def Xform "RM2027_V01" (
+        prepend references = @assets/rm2027_v01/RM2027_SENTRY_V0.1_PORTABLE/Sentry_V0.1_Complete.usda@
+    )
+    {
+        # Placement is nominal and must be verified against the floor / boards.
+        double3 xformOp:translate = (0, -1, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
