@@ -1,0 +1,139 @@
+#usda 1.0
+(
+    customLayerData = {
+        string camera = "/World/Cameras/Panorama"
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Room"
+    {
+        def Cube "Floor"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.2, 0.23)]
+            double size = 1
+            float3 xformOp:scale = (15, 11, 0.16)
+            double3 xformOp:translate = (0, -1, -0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Back"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (15, 0.1, 8)
+            double3 xformOp:translate = (0, 4.45, 4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Front"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (15, 0.1, 8)
+            double3 xformOp:translate = (0, -6.45, 4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Roof"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (15, 11, 0.16)
+            double3 xformOp:translate = (0, -1, 8.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Left"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (0.1, 11, 8)
+            double3 xformOp:translate = (-7.45, -1, 4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Right"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double size = 1
+            float3 xformOp:scale = (0.1, 11, 8)
+            double3 xformOp:translate = (7.45, -1, 4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Lights"
+    {
+        def RectLight "Panel1"
+        {
+            float inputs:height = 1
+            float inputs:intensity = 85000
+            float inputs:width = 2
+            double3 xformOp:translate = (-3, -3, 7.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "Panel2"
+        {
+            float inputs:height = 1
+            float inputs:intensity = 85000
+            float inputs:width = 2
+            double3 xformOp:translate = (3, -3, 7.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "Panel3"
+        {
+            float inputs:height = 1
+            float inputs:intensity = 85000
+            float inputs:width = 2
+            double3 xformOp:translate = (-3, 1, 7.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "Panel4"
+        {
+            float inputs:height = 1
+            float inputs:intensity = 85000
+            float inputs:width = 2
+            double3 xformOp:translate = (3, 1, 7.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "Cameras"
+    {
+        def Camera "Panorama"
+        {
+            float focalLength = 10
+            float horizontalAperture = 36
+            float verticalAperture = 24
+            matrix4d xformOp:transform = ( (1, 0, -0, 0), (0, 0.5350520811843447, 0.8448190755542284, 0), (0, -0.8448190755542284, 0.5350520811843447, 0), (0, -5.999999999999998, 4.799999999999999, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Top"
+        {
+            float focalLength = 11
+            float horizontalAperture = 36
+            float verticalAperture = 24
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, -1, 7.5, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Observation"
+        {
+            float focalLength = 32
+            float horizontalAperture = 36
+            float verticalAperture = 24
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (-5.3, 0, 1.25, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+
